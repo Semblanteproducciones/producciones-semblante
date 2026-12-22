@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Producciones Semblante | Artes Escénicas y Cine</title>
+  <meta name="description" content="Producciones Semblante — Proyectos escénicos y audiovisuales dirigidos por José Antonio Bartolomé Berzal." />
+  <link rel="icon" type="image/jpeg" href="Logo.jpeg" />
+  <style>
+    :root {
+      --bg: #0c0c0e; --surface: #141418; --surface-2: #1b1b21;
+      --text: #f3f1ed; --muted: #a6a39d; --accent: #e4d8c3;
+      --border: rgba(243, 241, 237, 0.12); --tag-bg: rgba(228, 216, 195, 0.12);
+      --maxw: 1120px;
+      --sans: system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: Georgia, "Times New Roman", serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .container { width: min(var(--maxw), calc(100% - 2.5rem)); margin: 0 auto; }
+
+    header { position: sticky; top: 0; z-index: 20; background: rgba(12, 12, 14, 0.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 70px; }
+    .brand { display: flex; align-items: center; gap: 0.75rem; font-size: 1.05rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .brand img { width: 34px; height: 34px; object-fit: cover; border-radius: 50%; border: 1px solid var(--border); }
+    nav ul { display: flex; list-style: none; gap: 1.5rem; font-family: var(--sans); font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    nav a { display: inline-block; padding: 0.4rem 0; }
+    nav a:hover { color: var(--text); }
+
+    .hero { padding: 5.5rem 0 4rem; border-bottom: 1px solid var(--border); }
+    .eyebrow { font-family: var(--sans); font-size: 0.76rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 400; line-height: 1.1; max-width: 18ch; margin-bottom: 1.25rem; }
+    .hero p { color: var(--muted); max-width: 58ch; font-size: 1.05rem; }
+
+    section { padding: 4.5rem 0; border-bottom: 1px solid var(--border); scroll-margin-top: 70px; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 2.25rem; }
+    h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 400; }
+    .section-note { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+    .project-card, .team-card, .contact-box { background: var(--surface); border: 1px solid var(--border); }
+    .project-card, .team-card { transition: border-color 0.25s, background-color 0.25s, box-shadow 0.25s; }
+    .project-card:hover, .project-card:focus-within, .team-card:hover { background: var(--surface-2); border-color: rgba(228, 216, 195, 0.45); box-shadow: 0 0 28px rgba(228, 216, 195, 0.08); }
+    .project-card { padding: 1.75rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.15rem; }
+    .project-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+    .project-title { font-size: 1.45rem; font-weight: 400; }
+    .badge { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); background: var(--tag-bg); border: 1px solid rgba(228, 216, 195, 0.28); padding: 0.28rem 0.6rem; white-space: nowrap; }
+    .synopsis { color: var(--muted); font-size: 0.96rem; margin-top: 0.85rem; }
+    .project-actions { display: flex; gap: 1rem; padding-top: 0.5rem; border-top: 1px solid var(--border); font-family: var(--sans); font-size: 0.84rem; }
+    .btn-link { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+    .btn-link:hover { color: var(--text); }
+
+    #equipo { padding: 52px 0; }
+    #equipo .section-head { margin-bottom: 1.5rem; }
+    .team-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 460px)); justify-content: center; gap: 1.5rem; }
+    .team-card { padding: 1.35rem; display: flex; align-items: center; gap: 1.15rem; }
+    .team-photo { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; object-position: top; flex-shrink: 0; border: 1px solid var(--border); }
+    .team-initials { display: flex; align-items: center; justify-content: center; background: var(--tag-bg); color: var(--accent); font-size: 1.9rem; letter-spacing: 0.06em; }
+    .team-role { font-family: var(--sans); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.2rem; }
+    .team-name { font-size: 1.15rem; margin-bottom: 0.35rem; }
+    .team-bio { color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+
+    .contact-box { padding: 2rem; }
+    .contact-items { display: flex; flex-wrap: wrap; gap: 2rem; font-family: var(--sans); font-size: 0.95rem; }
+    .contact-items a:hover { color: var(--accent); }
+    .contact-label { display: block; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; }
+
+    footer { padding: 1.75rem 0; font-family: var(--sans); font-size: 0.82rem; color: var(--muted); text-align: center; }
+
+    @media (max-width: 820px) {
+      .projects-grid, .team-grid { grid-template-columns: 1fr; }
+      .team-card { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 600px) {
+      .nav { flex-direction: column; justify-content: center; gap: 0.35rem; padding: 0.75rem 0 0.35rem; }
+      .brand { font-size: 0.9rem; }
+      nav ul { font-size: 0.74rem; }
+      section { scroll-margin-top: 100px; }
+      .hero { padding: 3.5rem 0 3rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .project-card, .team-card { transition: none; }
+    }
+
+    /* Formas orgánicas */
+    .project-card, .team-card, .contact-box { border-radius: 34px 12px 34px 12px; }
+    .badge { border-radius: 999px; }
+    .project-card.has-video { cursor: pointer; }
+    .open-btn { font: inherit; cursor: pointer; color: var(--bg); background: var(--accent); border: 0; border-radius: 999px; padding: 0.4rem 1rem; }
+    .project-actions { align-items: center; flex-wrap: wrap; }
+    dialog { margin: auto; width: min(820px, calc(100% - 1.5rem)); max-height: 90vh; overflow: auto; padding: 1.5rem; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 34px 12px 34px 12px; }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.82); }
+    dialog h3 { font-size: 1.7rem; font-weight: 400; margin: 0.75rem 0; }
+    dialog iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 18px; margin-bottom: 1rem; }
+    dialog p { color: var(--muted); margin-bottom: 1rem; }
+    dialog iframe[hidden], .cover[hidden] { display: none; }
+    .cover { display: block; position: relative; margin-bottom: 1rem; }
+    .cover img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; }
+    .cover span { position: absolute; inset: 0; margin: auto; width: max-content; height: max-content; padding: 0.6rem 1.2rem; border-radius: 999px; background: rgba(12, 12, 14, 0.85); font-family: var(--sans); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#inicio">
+        <img src="Logo.jpeg" alt="Logo Producciones Semblante" />
+        <span>Producciones Semblante</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#equipo">Equipo</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <div class="hero">
+      <div class="container">
+        <div class="eyebrow">Madrid · Artes Escénicas y Audiovisual</div>
+        <h1>Historias con pulso propio entre el escenario y la pantalla.</h1>
+        <p>Catálogo de obras y producciones desarrolladas bajo el sello de Producciones Semblante.</p>
+      </div>
+    </div>
+
+    <section id="proyectos">
+      <div class="container">
+        <div class="section-head">
+          <h2>Proyectos</h2>
+          <span class="section-note">4 obras seleccionadas</span>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div>
+              <div class="project-top"><h3 class="project-title">Muerte</h3></div>
+              <p class="synopsis">Al borde del vacío, Dante se pregunta si su vida tiene sentido hasta que aparece Didi, una enigmática mujer vestida de negro. Entre la realidad y el delirio, una tensa conversación despierta sus culpas, el recuerdo de un amor perdido y la delgada línea entre vivir y morir.</p>
+            </div>
+            <div class="project-actions">
+              <a class="btn-link" href="https://youtu.be/MC7MLHfeWpA?si=W84cVBVMo6zM703j" target="_blank" rel="noopener noreferrer">Ver en YouTube</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div>
+              <div class="project-top"><h3 class="project-title">Suicide Blondes</h3></div>
+              <p class="synopsis">Comedia oscura de ritmo frenético y banda sonora ochentera protagonizada por Janick, un antihéroe obsesionado con Michael Hutchence que cree arrastrar una maldición con las mujeres rubias. Una propuesta ácida y grotesca sobre la obsesión, el exceso y la superficialidad juvenil.</p>
+            </div>
+            <div class="project-actions">
+              <a class="btn-link" href="https://youtu.be/UMgJXjKYVUg?si=szmRrIzjefVFFeU0" target="_blank" rel="noopener noreferrer">Ver teaser en YouTube</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div>
+              <div class="project-top"><h3 class="project-title">La flor de La Habana</h3></div>
+              <p class="synopsis">Peter viaja a Cuba en misión diplomática para escapar de la influencia de su mujer, Rita, y allí conoce a Darling, una joven de Trinidad. Decidida a sabotear su viaje, Rita vuela tras él: un triángulo amoroso en un hotel de La Habana y una misión secreta que podría cambiarlo todo.</p>
+            </div>
+            <div class="project-actions">
+              <a class="btn-link" href="https://youtu.be/gs9tPNKYeSk?si=GtvzPlEUp6TTgLA3" target="_blank" rel="noopener noreferrer">Ver obra en YouTube</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div>
+              <div class="project-top">
+                <h3 class="project-title">Champagne Supernova</h3>
+                <span class="badge">En producción</span>
+              </div>
+              <p class="synopsis">Cortometraje en producción dirigido por José Antonio Bartolomé Berzal para Producciones Semblante. Sinopsis oficial disponible próximamente.</p>
+            </div>
+            <div class="project-actions"><span class="section-note">Ficha en desarrollo</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipo">
+      <div class="container">
+        <div class="section-head">
+          <h2>Equipo</h2>
+          <span class="section-note">Dirección y gestión</span>
+        </div>
+        <div class="team-grid">
+          <article class="team-card">
+            <img class="team-photo" src="Jose.jpeg" alt="José Antonio Berzal" />
+            <div>
+              <div class="team-role">Autor y director</div>
+              <h3 class="team-name">José Antonio Berzal</h3>
+              <p class="team-bio">Dramaturgo, guionista y director formado en la Escuela William Layton y en la Escuela 35 mm. Autor de «Si ves un oso por Moscú, dispárale» y de obras como «Tortuga Italiana», «La flor de La Habana» y «Otra historia del Este».</p>
+            </div>
+          </article>
+
+          <article class="team-card">
+            <div class="team-photo team-initials" aria-hidden="true">AV</div>
+            <div>
+              <div class="team-role">Comunicación, marketing y producción</div>
+              <h3 class="team-name">Alejandro Vázquez García</h3>
+              <p class="team-bio">Responsable de la comunicación, el marketing, la coordinación de producción y la presencia digital de Producciones Semblante.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <div class="section-head">
+          <h2>Contacto</h2>
+          <span class="section-note">Madrid</span>
+        </div>
+        <div class="contact-box">
+          <div class="contact-items">
+            <div>
+              <span class="contact-label">Correo</span>
+              <a href="mailto:direccion@semblanteproducciones.com">direccion@semblanteproducciones.com</a>
+            </div>
+            <div>
+              <span class="contact-label">Instagram</span>
+              <a href="https://www.instagram.com/producciones.semblante/" target="_blank" rel="noopener noreferrer">@producciones.semblante</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 Producciones Semblante · Madrid</div>
+  </footer>
+
+  <dialog id="ficha" aria-labelledby="ficha-titulo">
+    <form method="dialog"><button class="open-btn">Cerrar</button></form>
+    <h3 id="ficha-titulo"></h3>
+    <a class="cover" target="_blank" rel="noopener noreferrer" hidden><img alt="Ver el vídeo en YouTube" /><span>▶ Reproducir en YouTube</span></a>
+    <iframe allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <p></p>
+    <a class="btn-link" target="_blank" rel="noopener noreferrer">Abrir en YouTube</a>
+  </dialog>
+
+  <script>
+    const ficha = document.getElementById('ficha');
+    const video = ficha.querySelector('iframe');
+    const cover = ficha.querySelector('.cover');
+    document.querySelectorAll('.project-card').forEach(card => {
+      const link = card.querySelector('a.btn-link');
+      if (!link) return;
+      const title = card.querySelector('.project-title').textContent;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'open-btn';
+      button.textContent = 'Ver ficha';
+      card.querySelector('.project-actions').prepend(button);
+      card.classList.add('has-video');
+      card.addEventListener('click', e => {
+        if (e.target.closest('a')) return;
+        const id = new URL(link.href).pathname.slice(1);
+        ficha.querySelector('h3').textContent = title;
+        ficha.querySelector('p').textContent = card.querySelector('.synopsis').textContent;
+        ficha.querySelector('a.btn-link').href = link.href;
+        video.title = title;
+        const online = location.protocol.startsWith('http');
+        video.hidden = !online;
+        cover.hidden = online;
+        if (online) {
+          video.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0&origin=' + encodeURIComponent(location.origin);
+        } else {
+          cover.href = link.href;
+          cover.querySelector('img').src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+        }
+        ficha.showModal();
+      });
+    });
+    ficha.addEventListener('close', () => video.removeAttribute('src'));
+    ficha.addEventListener('click', e => { if (e.target === ficha) ficha.close(); });
+  </script>
+</body>
+</html>
